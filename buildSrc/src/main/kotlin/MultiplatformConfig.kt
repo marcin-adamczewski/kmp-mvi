@@ -35,12 +35,9 @@ fun Project.configureMultiplatform(
     }
 
     if (androidLibrary) {
-        val moduleName = path.split(":").drop(2).joinToString(".")
-        val androidNamespace = if (moduleName.isEmpty() || moduleName == "core") {
-            "com.adamczewski.kmpmvi"
-        } else {
-            "com.adamczewski.kmpmvi.$moduleName"
-        }
+        // ":viewmodel" -> "viewmodel", ":a:b" -> "a.b" (drop only the leading empty segment)
+        val moduleName = path.split(":").drop(1).joinToString(".")
+        val androidNamespace = "com.adamczewski.kmpmvi.$moduleName"
         androidLibrary {
             namespace = androidNamespace
             compileSdk = libs.findVersion("android-compileSdk").get().requiredVersion.toInt()

@@ -4,7 +4,7 @@ public class UiError(
     override val durationMs: Long,
     public val error: Throwable? = null,
     public val action: UiErrorAction? = null,
-    public val isIndefinite: Boolean = false,
+    override val isIndefinite: Boolean = false,
 ) : MviError
 
 public interface UiErrorAction
